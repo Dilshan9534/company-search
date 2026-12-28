@@ -1,0 +1,89 @@
+/* Company search: a clean "public register" look. */
+:root {
+  color-scheme: light;
+  --bg: #edf1f7; --card: #fff; --ink: #152447; --soft: #56627d; --line: #ccd4e3;
+  --accent: #2847c7; --on-accent: #fff; --good: #0b6e4f; --warn: #925000; --bad: #ad2b3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0e1528; --card: #18223b; --ink: #e8edf8; --soft: #a7b3cf; --line: #34415f;
+    --accent: #93a9ff; --on-accent: #0e1528; --good: #5fd0a8; --warn: #f0b45f; --bad: #ff929d;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 'Public Sans', system-ui, sans-serif; }
+main { max-width: 48rem; margin: auto; padding: 3rem 1rem 4rem; }
+
+/* Heading */
+h1, h2 { font-family: 'Source Serif 4', Georgia, serif; line-height: 1.2; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.02em; }
+h1 + p { margin: .5rem 0 1.5rem; max-width: 36rem; color: var(--soft); }
+
+/* Controls */
+input, select, button {
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem;
+}
+input:hover, select:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#query {
+  width: 100%; padding: 1rem 1.2rem; font-size: 1.25rem;
+  border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 0 5px 0 var(--ink);
+}
+#query:focus { border-color: var(--accent); box-shadow: 0 5px 0 var(--accent); outline: none; }
+
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.filters label { flex: 1 1 10rem; display: grid; gap: .25rem; font-size: .875rem; color: var(--soft); }
+.filters select { width: 100%; cursor: pointer; }
+
+button { cursor: pointer; font-weight: 600; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+
+#loader { margin-top: 1.25rem; padding: 1rem; background: var(--card); border: 2px dashed var(--line); border-radius: 12px; }
+#loader p { margin-top: 0; }
+#loader input { max-width: 100%; }
+
+/* Result count and empty state */
+#message { margin: 1.75rem 0 .75rem; font-weight: 600; }
+#empty:empty { display: none; }
+#empty { padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--warn); border-radius: 8px; }
+#empty button { display: block; margin-top: .75rem; }
+
+/* Results: the left edge shows each company's status */
+#results { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+#results li {
+  --tone: var(--bad);
+  padding: 1.1rem 1.25rem; background: var(--card);
+  border: 1px solid var(--line); border-left: 6px solid var(--tone); border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#results li:has(.status.Active) { --tone: var(--good); }
+#results li:has(.status.Amalgamated) { --tone: var(--warn); }
+#results h2 { margin: 0; font-size: 1.3rem; }
+#results p { margin: .4rem 0 0; }
+
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+.meta span:last-child { font-variant-numeric: tabular-nums; color: var(--soft); }
+.status { padding: .05rem .55rem; font-size: .85rem; font-weight: 600; color: var(--bad); border: 1.5px solid currentColor; border-radius: 4px; }
+.status.Active { color: var(--good); }
+.status.Amalgamated { color: var(--warn); }
+.small { font-size: .9rem; color: var(--soft); }
+
+/* Similar names */
+details { margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details button { display: block; width: 100%; margin-top: .5rem; text-align: left; background: var(--bg); }
+details small { display: block; font-weight: 400; color: var(--soft); }
+
+#more { display: block; margin: 1.5rem auto 0; padding: .7rem 2rem; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+#more:hover { color: var(--on-accent); filter: brightness(1.1); }
+
+@media (max-width: 30rem) {
+  main { padding-top: 1.5rem; }
+  .filters label { flex-basis: 100%; }
+}
